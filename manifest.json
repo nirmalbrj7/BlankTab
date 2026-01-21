@@ -3,7 +3,9 @@
   "name": "BlankTab",
   "version": "1.0",
   "description": "A clean, minimal, and productive new tab dashboard.",
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },

@@ -1,4 +1,4 @@
-import { Storage } from '../utils/storage.js';
+import { AppStorage } from '../utils/storage.js';
 
 export const CalculatorWidget = {
     id: 'calculator',

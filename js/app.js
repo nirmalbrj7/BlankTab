@@ -1,7 +1,7 @@
 /**
  * BlankTab - Main Application Logic
  */
-import { Storage } from './utils/storage.js';
+import { AppStorage } from './utils/storage.js';
 import { TodoWidget } from './widgets/todo.js';
 import { NotesWidget } from './widgets/notes.js';
 import { WeatherWidget } from './widgets/weather.js';
@@ -39,16 +39,16 @@ let dragSrcId = null;
 // --- Core Logic ---
 
 async function loadState() {
-    installedWidgets = await Storage.get('installedWidgets');
+    installedWidgets = await AppStorage.get('installedWidgets');
     if (!installedWidgets) {
         // Default widgets for new user
         installedWidgets = ['clock', 'nepali-calendar', 'dictionary', 'bookmarks', 'todo'];
     }
 
-    widgetSizes = await Storage.get('widgetSizes') || {};
+    widgetSizes = await AppStorage.get('widgetSizes') || {};
 
     // Theme
-    const settings = await Storage.get('settings');
+    const settings = await AppStorage.get('settings');
     if (settings && settings.theme) {
         document.body.setAttribute('data-theme', settings.theme);
         const sel = document.getElementById('theme-select');
@@ -57,8 +57,8 @@ async function loadState() {
 }
 
 async function saveState() {
-    await Storage.set('installedWidgets', installedWidgets.filter(id => id !== 'clock'));
-    await Storage.set('widgetSizes', widgetSizes);
+    await AppStorage.set('installedWidgets', installedWidgets.filter(id => id !== 'clock'));
+    await AppStorage.set('widgetSizes', widgetSizes);
 }
 
 // --- Dashboard Rendering ---
@@ -108,7 +108,7 @@ async function renderDashboard() {
                         delete widgetSizes[id];
                         el.classList.remove('wide', 'full');
                     }
-                    await Storage.set('widgetSizes', widgetSizes);
+                    await AppStorage.set('widgetSizes', widgetSizes);
                 };
             }
 
@@ -117,7 +117,7 @@ async function renderDashboard() {
                 removeBtn.onclick = async () => {
                     if (confirm(`Remove ${widget.name}?`)) {
                         installedWidgets = installedWidgets.filter(w => w !== id);
-                        await Storage.set('installedWidgets', installedWidgets);
+                        await AppStorage.set('installedWidgets', installedWidgets);
                         renderDashboard();
                     }
                 };
@@ -214,7 +214,7 @@ function renderMarketplace() {
             } else {
                 installedWidgets.push(widget.id);
             }
-            await Storage.set('installedWidgets', installedWidgets);
+            await AppStorage.set('installedWidgets', installedWidgets);
             renderMarketplace(); // Update button state
             renderDashboard();   // Update background
         };
@@ -261,7 +261,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('save-settings').onclick = async () => {
         const theme = document.getElementById('theme-select').value;
         document.body.setAttribute('data-theme', theme);
-        await Storage.set('settings', { theme });
+        await AppStorage.set('settings', { theme });
         document.querySelectorAll('.modal').forEach(m => m.classList.add('hidden'));
     };
 });

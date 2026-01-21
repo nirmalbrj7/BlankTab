@@ -1,4 +1,4 @@
-import { Storage } from '../utils/storage.js';
+import { AppStorage } from '../utils/storage.js';
 
 export const WeatherWidget = {
     id: 'weather',
@@ -49,7 +49,7 @@ export const WeatherWidget = {
         if (!tempEl) return;
 
         // Load saved location
-        const savedLoc = await Storage.get('weatherLocation');
+        const savedLoc = await AppStorage.get('weatherLocation');
         // Default to Kathmandu if nothing saved
         let location = savedLoc || { name: 'Kathmandu', lat: 27.71, lon: 85.32 };
 
@@ -124,7 +124,7 @@ export const WeatherWidget = {
                             lon: res.longitude
                         };
 
-                        await Storage.set('weatherLocation', location);
+                        await AppStorage.set('weatherLocation', location);
                         await fetchWeather();
                         showDisplay();
                         cityInput.value = '';
@@ -162,7 +162,7 @@ export const WeatherWidget = {
                         } catch (e) { console.warn("Reverse geo failed", e); }
                     }
 
-                    await Storage.set('weatherLocation', location);
+                    await AppStorage.set('weatherLocation', location);
                     await fetchWeather();
                     showDisplay();
                     geoBtn.textContent = originalText;

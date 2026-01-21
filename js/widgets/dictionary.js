@@ -1,4 +1,4 @@
-import { Storage } from '../utils/storage.js';
+import { AppStorage } from '../utils/storage.js';
 
 export const DictionaryWidget = {
     id: 'dictionary',
@@ -98,7 +98,7 @@ export const DictionaryWidget = {
 
         // Check if we already have today's word stored to avoid API spam on every new tab
         const today = new Date().toDateString();
-        const stored = await Storage.get('todaysWord');
+        const stored = await AppStorage.get('todaysWord');
 
         if (stored && stored.date === today) {
             title.textContent = stored.word;
@@ -106,7 +106,7 @@ export const DictionaryWidget = {
         } else {
             await fetchWordData();
             // Store it
-            await Storage.set('todaysWord', {
+            await AppStorage.set('todaysWord', {
                 date: today,
                 word: title.textContent,
                 def: desc.textContent
@@ -116,7 +116,7 @@ export const DictionaryWidget = {
         refresh.onclick = async () => {
             await fetchWordData();
             // Update storage to new "forced" word for the rest of session
-            await Storage.set('todaysWord', {
+            await AppStorage.set('todaysWord', {
                 date: today,
                 word: title.textContent,
                 def: desc.textContent

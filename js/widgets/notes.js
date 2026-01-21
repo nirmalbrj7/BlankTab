@@ -1,4 +1,4 @@
-import { Storage } from '../utils/storage.js';
+import { AppStorage } from '../utils/storage.js';
 
 export const NotesWidget = {
     id: 'notes',
@@ -23,11 +23,11 @@ export const NotesWidget = {
     init: async () => {
         const area = document.getElementById('notes-area');
         if (!area) return;
-        area.value = await Storage.get('notes') || '';
+        area.value = await AppStorage.get('notes') || '';
         let timeout;
         area.oninput = () => {
             clearTimeout(timeout);
-            timeout = setTimeout(() => Storage.set('notes', area.value), 500);
+            timeout = setTimeout(() => AppStorage.set('notes', area.value), 500);
         };
     }
 };

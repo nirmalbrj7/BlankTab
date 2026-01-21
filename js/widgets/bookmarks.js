@@ -1,4 +1,4 @@
-import { Storage } from '../utils/storage.js';
+import { AppStorage } from '../utils/storage.js';
 
 export const BookmarksWidget = {
     id: 'bookmarks',
@@ -26,7 +26,7 @@ export const BookmarksWidget = {
         const addBtn = document.getElementById('add-bm-btn');
         if (!grid) return;
 
-        let links = await Storage.get('bookmarks') || [
+        let links = await AppStorage.get('bookmarks') || [
             { name: 'Google', url: 'https://google.com' },
             { name: 'YouTube', url: 'https://youtube.com' }
         ];
@@ -46,7 +46,7 @@ export const BookmarksWidget = {
                 item.querySelector('.bm-del').onclick = async (e) => {
                     e.stopPropagation(); // prevent click on link
                     links.splice(i, 1);
-                    await Storage.set('bookmarks', links);
+                    await AppStorage.set('bookmarks', links);
                     render();
                 };
                 grid.appendChild(item);
@@ -59,7 +59,7 @@ export const BookmarksWidget = {
                 const name = prompt('Enter Name:') || 'Link';
                 const finalUrl = url.startsWith('http') ? url : `https://${url}`;
                 links.push({ name, url: finalUrl });
-                await Storage.set('bookmarks', links);
+                await AppStorage.set('bookmarks', links);
                 render();
             }
         };

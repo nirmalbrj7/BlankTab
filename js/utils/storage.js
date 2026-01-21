@@ -1,4 +1,4 @@
-export const Storage = {
+export const AppStorage = {
     get: async (key) => {
         if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.sync) {
             return new Promise((resolve) => {

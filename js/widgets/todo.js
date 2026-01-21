@@ -1,4 +1,4 @@
-import { Storage } from '../utils/storage.js';
+import { AppStorage } from '../utils/storage.js';
 
 export const TodoWidget = {
     id: 'todo',
@@ -25,7 +25,7 @@ export const TodoWidget = {
         return div;
     },
     init: async () => {
-        let todos = await Storage.get('todos') || [];
+        let todos = await AppStorage.get('todos') || [];
         const input = document.getElementById('todo-input');
         const list = document.getElementById('todo-list');
         const btn = document.getElementById('add-todo');
@@ -39,12 +39,12 @@ export const TodoWidget = {
                 li.innerHTML = `<input type="checkbox" ${t.completed ? 'checked' : ''}><span>${t.text}</span><button class="del-task">×</button>`;
                 li.querySelector('input').onclick = async () => {
                     todos[i].completed = !todos[i].completed;
-                    await Storage.set('todos', todos);
+                    await AppStorage.set('todos', todos);
                     renderList();
                 };
                 li.querySelector('.del-task').onclick = async () => {
                     todos.splice(i, 1);
-                    await Storage.set('todos', todos);
+                    await AppStorage.set('todos', todos);
                     renderList();
                 };
                 list.appendChild(li);
@@ -55,7 +55,7 @@ export const TodoWidget = {
             if (input.value.trim()) {
                 todos.push({ text: input.value.trim(), completed: false });
                 input.value = '';
-                await Storage.set('todos', todos);
+                await AppStorage.set('todos', todos);
                 renderList();
             }
         };

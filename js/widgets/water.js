@@ -1,4 +1,4 @@
-import { Storage } from '../utils/storage.js';
+import { AppStorage } from '../utils/storage.js';
 
 export const WaterWidget = {
     id: 'water',
@@ -28,7 +28,7 @@ export const WaterWidget = {
         return div;
     },
     init: async () => {
-        let count = await Storage.get('waterCount') || 0;
+        let count = await AppStorage.get('waterCount') || 0;
         const display = document.getElementById('water-count');
         const plus = document.getElementById('water-plus');
         const minus = document.getElementById('water-minus');
@@ -37,7 +37,7 @@ export const WaterWidget = {
 
         const update = async () => {
             display.textContent = count;
-            await Storage.set('waterCount', count);
+            await AppStorage.set('waterCount', count);
         };
         update();
 
