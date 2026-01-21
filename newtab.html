@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tab</title>
+    <link rel="stylesheet" href="css/newtab.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+
+    <main class="dashboard">
+        <!-- Top Section: Time & Date -->
+        <header class="top-section">
+            <div id="clock" class="clock">00:00:00</div>
+            <div id="date" class="date">Monday, January 1</div>
+        </header>
+
+        <!-- Main Content Grid (Dynamic) -->
+        <section id="widget-container" class="content-grid">
+            <!-- Widgets will be dynamically injected here -->
+        </section>
+    </main>
+
+    <!-- UI Controls -->
+    <div class="side-controls">
+        <button id="marketplace-toggle" class="control-btn glass" title="Marketplace">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+        </button>
+        <button id="settings-toggle" class="control-btn glass" title="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path
+                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                </path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Marketplace Modal -->
+    <div id="marketplace-modal" class="modal glass hidden">
+        <div class="modal-content marketplace-modal">
+            <div class="modal-header">
+                <h2>Widget Marketplace</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="marketplace-grid" class="marketplace-grid">
+                <!-- Marketplace items will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div id="settings-panel" class="modal glass hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="setting-item">
+                <label>Theme</label>
+                <select id="theme-select">
+                    <option value="dark">Midnight (Default)</option>
+                    <option value="light">Arctic (Light)</option>
+                    <option value="mac-glass">Mac Glass (Premium)</option>
+                    <option value="sunset">Sunset (Vibrant)</option>
+                    <option value="forest">Forest (Calm)</option>
+                    <option value="cyberpunk">Cyberpunk (Neon)</option>
+                    <option value="midnight">Deep Space (Blue)</option>
+                </select>
+            </div>
+            <div class="setting-divider"></div>
+            <p class="settings-hint">Tip: Use the marketplace to add or remove widgets from your dashboard.</p>
+            <button id="save-settings" class="primary-btn">Apply Changes</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
