@@ -16,12 +16,14 @@ export const WaterWidget = {
                     <button class="remove-widget-btn">×</button>
                 </div>
             </div>
-            <div id="water-count" class="water-count">0</div>
-            <div class="water-controls">
-                <button id="water-minus" class="water-btn">-</button>
-                <button id="water-plus" class="water-btn">+</button>
+            <div class="water-container">
+                <div id="water-count" class="water-count">0</div>
+                <div class="water-controls">
+                    <button id="water-minus" class="water-btn">-</button>
+                    <button id="water-plus" class="water-btn">+</button>
+                </div>
+                <p style="text-align: center; opacity: 0.6; margin-top: 0.5rem;">Daily Goal: 8</p>
             </div>
-            <p style="text-align: center; opacity: 0.6; margin-top: 0.5rem;">Daily Goal: 8</p>
         `;
         return div;
     },

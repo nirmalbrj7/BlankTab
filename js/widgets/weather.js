@@ -1,3 +1,5 @@
+import { Storage } from '../utils/storage.js';
+
 export const WeatherWidget = {
     id: 'weather',
     name: 'Weather',
@@ -22,9 +24,12 @@ export const WeatherWidget = {
                 <div style="margin-top:0.5rem; opacity:0.6; font-size:0.8rem;" id="val-loc">...</div>
             </div>
 
-            <div id="weather-setup" class="hidden" style="text-align:center;">
-                <input type="text" id="city-input" placeholder="Enter City (e.g. London)" style="width:100%; padding:0.5rem; margin-bottom:0.5rem; border-radius:8px; border:none;">
-                <button id="save-city-btn" class="primary-btn" style="padding:0.4rem; font-size:0.9rem;">Save</button>
+            <div id="weather-setup" class="hidden" style="text-align:center; padding: 0.5rem;">
+                <input type="text" id="city-input" placeholder="City Name" style="width:100%; padding:0.6rem; margin-bottom:0.5rem; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(0,0,0,0.2); color: white;">
+                <div style="display:flex; gap:0.5rem;">
+                    <button id="save-city-btn" class="primary-btn" style="flex:1; padding:0.5rem; font-size:0.9rem;">Search</button>
+                    <button id="geo-btn" class="primary-btn" style="flex:1; padding:0.5rem; font-size:0.9rem; background: rgba(255,255,255,0.1);">📍 My Loc</button>
+                </div>
             </div>
         `;
         return div;
@@ -132,5 +137,62 @@ export const WeatherWidget = {
                 saveBtn.textContent = "Save";
             };
         }
+
+        // Use ID selector for better performance/reliability
+        const geoBtn = document.getElementById('geo-btn');
+        if (geoBtn) {
+            geoBtn.onclick = async () => {
+                const originalText = "📍 My Loc";
+                geoBtn.textContent = "Locating...";
+
+                const handleSuccess = async (lat, lon, cityName = null) => {
+                    location = {
+                        name: cityName || 'Current Location',
+                        lat: lat,
+                        lon: lon
+                    };
+
+                    if (!cityName) {
+                        try {
+                            const revRes = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
+                            const revData = await revRes.json();
+                            if (revData.city || revData.locality) {
+                                location.name = revData.city || revData.locality;
+                            }
+                        } catch (e) { console.warn("Reverse geo failed", e); }
+                    }
+
+                    await Storage.set('weatherLocation', location);
+                    await fetchWeather();
+                    showDisplay();
+                    geoBtn.textContent = originalText;
+                };
+
+                const handleError = async (msg) => {
+                    console.warn(msg);
+                    geoBtn.textContent = "IP Loc...";
+                    try {
+                        const ipRes = await fetch('https://ipapi.co/json/');
+                        if (!ipRes.ok) throw new Error("IP API Failed");
+                        const ipData = await ipRes.json();
+                        await handleSuccess(ipData.latitude, ipData.longitude, ipData.city);
+                    } catch (e) {
+                        alert("Could not detect location. Please type your city.");
+                        geoBtn.textContent = originalText;
+                    }
+                };
+
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        (pos) => handleSuccess(pos.coords.latitude, pos.coords.longitude),
+                        (err) => handleError("Geo Error: " + err.message)
+                    );
+                } else {
+                    handleError("Geo Not Supported");
+                }
+            };
+        }
+
+
     }
 };

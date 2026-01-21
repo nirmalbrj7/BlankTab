@@ -26,30 +26,39 @@ export const QuoteWidget = {
         const refreshBtn = document.getElementById('refresh-quote');
 
         const fetchQuote = async () => {
-            if (quoteText) quoteText.textContent = "Loading...";
+            if (quoteText) quoteText.textContent = "Loading motivation...";
             if (quoteAuthor) quoteAuthor.textContent = "";
 
             try {
-                // Fetch from the requested Stoic API
-                const res = await fetch('https://stoic.tekloon.net/stoic-quote');
+                // Primary: DummyJSON (Reliable, high uptime)
+                const res = await fetch('https://dummyjson.com/quotes/random');
+
+                if (!res.ok) throw new Error("API Failed");
+
                 const data = await res.json();
+                // dummyjson returns { id: 1, quote: "...", author: "..." }
 
-                // API structure expected: { data: { quote: "...", author: "..." } } or similar
-                // Based on standard stoic api responses. If it fails, fallback.
-
-                if (data && data.data) {
-                    if (quoteText) quoteText.textContent = `"${data.data.quote}"`;
-                    if (quoteAuthor) quoteAuthor.textContent = `— ${data.data.author}`;
-                } else if (data && data.quote) {
-                    // Sometimes APIs return direct objects
+                if (data.quote && data.author) {
                     if (quoteText) quoteText.textContent = `"${data.quote}"`;
                     if (quoteAuthor) quoteAuthor.textContent = `— ${data.author}`;
+                } else {
+                    throw new Error("Invalid format");
                 }
 
             } catch (e) {
-                console.error("Quote fetch failed", e);
-                if (quoteText) quoteText.textContent = '"The obstacle is the way."';
-                if (quoteAuthor) quoteAuthor.textContent = '— Ryan Holiday (Fallback)';
+                console.warn("Quote API failed", e);
+                // Fallback: ZenQuotes (via proxy if needed, or just static list)
+                // Using a high-quality static list is often better than a flaky API as a last resort
+                const fallbacks = [
+                    { t: "The only way to do great work is to love what you do.", a: "Steve Jobs" },
+                    { t: "Believe you can and you're halfway there.", a: "Theodore Roosevelt" },
+                    { t: "Act as if what you do makes a difference. It does.", a: "William James" },
+                    { t: "Success is not final, failure is not fatal: it is the courage to continue that counts.", a: "Winston Churchill" }
+                ];
+                const rand = fallbacks[Math.floor(Math.random() * fallbacks.length)];
+
+                if (quoteText) quoteText.textContent = `"${rand.t}"`;
+                if (quoteAuthor) quoteAuthor.textContent = `— ${rand.a}`;
             }
         };
 

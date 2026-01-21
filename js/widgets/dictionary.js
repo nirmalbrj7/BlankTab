@@ -1,3 +1,5 @@
+import { Storage } from '../utils/storage.js';
+
 export const DictionaryWidget = {
     id: 'dictionary',
     name: 'Word of Day',
@@ -32,48 +34,65 @@ export const DictionaryWidget = {
 
         const fetchWordData = async () => {
             title.textContent = "Loading...";
-            desc.textContent = "Searching for a word...";
+            desc.textContent = "Discovering new word...";
 
             try {
-                // 1. Get a random word
-                // Using random-word-api.herokuapp.com
-                const randRes = await fetch('https://random-word-api.herokuapp.com/word?number=1');
-                const randData = await randRes.json();
-                const word = randData[0];
+                // Strategy: Try to get a valid word with definition
+                // We'll try up to 3 times to get a word that actually has a definition
+                let found = false;
+                let attempts = 0;
 
-                if (!word) throw new Error("No word found");
+                while (!found && attempts < 3) {
+                    attempts++;
+                    try {
+                        // 1. Get a Random Word
+                        const resWord = await fetch('https://random-word-api.herokuapp.com/word?number=1');
+                        if (!resWord.ok) throw new Error("Word API Failed");
+                        const [word] = await resWord.json();
 
-                // 2. Get definition
-                const defRes = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`);
+                        // 2. Get Definition
+                        const resDef = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`);
+                        if (!resDef.ok) {
+                            // Word has no definition, try again
+                            continue;
+                        }
 
-                if (!defRes.ok) {
-                    // Start over if no definition found (common with random words)
-                    // limit retries to avoid infinite loops, but here we just show error/fallback
-                    // for simplicity.
-                    throw new Error("Definition not found for " + word);
+                        const data = await resDef.json();
+                        if (Array.isArray(data) && data.length > 0) {
+                            const entry = data[0];
+                            const def = entry.meanings[0]?.definitions[0]?.definition || "No definition found.";
+                            const pos = entry.meanings[0]?.partOfSpeech || "word";
+                            const example = entry.meanings[0]?.definitions[0]?.example || "";
+
+                            title.textContent = word.charAt(0).toUpperCase() + word.slice(1);
+                            desc.innerHTML = `
+                                <strong>${pos}</strong>: ${def}
+                                ${example ? `<br><br><em>"${example}"</em>` : ''}
+                            `;
+                            found = true;
+                        }
+                    } catch (innerE) {
+                        console.log("Retry word fetch...");
+                    }
                 }
 
-                const defData = await defRes.json();
-                const firstDef = defData[0]?.meanings[0]?.definitions[0]?.definition;
-
-                if (firstDef) {
-                    title.textContent = word.charAt(0).toUpperCase() + word.slice(1);
-                    desc.textContent = firstDef;
-                } else {
-                    throw new Error("No meaningful definition found");
-                }
+                if (!found) throw new Error("Could not find a valid word after retries");
 
             } catch (e) {
-                console.warn("Dictionary fetch failed, retrying once...", e);
-                // Fallback to static list if API fails
+                console.warn("Dictionary fetch failed, using fallback.", e);
                 const fallbackWords = [
                     { word: "Serendipity", def: "The occurrence of events by chance in a happy or beneficial way." },
                     { word: "Petrichor", def: "A pleasant smell that frequently accompanies the first rain after a long period of warm, dry weather." },
-                    { word: "Ineffable", def: "Too great or extreme to be expressed or described in words." }
+                    { word: "Ineffable", def: "Too great or extreme to be expressed or described in words." },
+                    { word: "Ephemeral", def: "Lasting for a very short time." },
+                    { word: "Sonder", def: "The realization that each random passerby is living a life as vivid and complex as your own." },
+                    { word: "Vellichor", def: "The strange wistfulness of used bookstores." },
+                    { word: "Opia", def: "The ambiguous intensity of looking someone in the eye, which can feel simultaneously invasive and vulnerable." }
                 ];
-                const cleanParams = Math.floor(Math.random() * fallbackWords.length);
-                title.textContent = fallbackWords[cleanParams].word;
-                desc.textContent = fallbackWords[cleanParams].def + " (Fallback Mode)";
+                // Select based on date to keep it consistent as "Word of Day" fallback
+                const dayIndex = new Date().getDate() % fallbackWords.length;
+                title.textContent = fallbackWords[dayIndex].word;
+                desc.textContent = fallbackWords[dayIndex].def + " (Offline Mode)";
             }
         };
 
