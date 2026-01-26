@@ -18,4 +18,4 @@ Tell them where to go, how often they can expect to get an update on a
 reported vulnerability, what to expect if the vulnerability is accepted or
 declined, etc.
 
-To report a vulnerability, please email **nirmalbaniya07@gmail.com** (or your preferred contact email). Or open a private advisory on GitHub if enabled.
+To report a vulnerability, please email **contact@nirmalad.com.np** (or your preferred contact email). Or open a private advisory on GitHub if enabled.
