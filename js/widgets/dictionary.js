@@ -45,19 +45,31 @@ export const DictionaryWidget = {
                 while (!found && attempts < 3) {
                     attempts++;
                     try {
-                        // 1. Get a Random Word
-                        const resWord = await fetch('https://random-word-api.herokuapp.com/word?number=1');
-                        if (!resWord.ok) throw new Error("Word API Failed");
-                        const [word] = await resWord.json();
+                        // 1. Get a Random Word via background script
+                        const wordResponse = await new Promise(resolve => {
+                            chrome.runtime.sendMessage({
+                                type: 'FETCH_EXTERNAL',
+                                url: 'https://random-word-api.herokuapp.com/word?number=1'
+                            }, resolve);
+                        });
 
-                        // 2. Get Definition
-                        const resDef = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`);
-                        if (!resDef.ok) {
+                        if (!wordResponse?.success) throw new Error("Word API Failed");
+                        const [word] = wordResponse.data;
+
+                        // 2. Get Definition via background script
+                        const defResponse = await new Promise(resolve => {
+                            chrome.runtime.sendMessage({
+                                type: 'FETCH_EXTERNAL',
+                                url: `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
+                            }, resolve);
+                        });
+
+                        if (!defResponse?.success) {
                             // Word has no definition, try again
                             continue;
                         }
 
-                        const data = await resDef.json();
+                        const data = defResponse.data;
                         if (Array.isArray(data) && data.length > 0) {
                             const entry = data[0];
                             const def = entry.meanings[0]?.definitions[0]?.definition || "No definition found.";

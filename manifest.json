@@ -3,8 +3,21 @@
   "name": "BlankTab",
   "version": "1.0",
   "description": "A clean, minimal, and productive new tab dashboard.",
+  "background": {
+    "service_worker": "js/background.js"
+  },
   "permissions": [
     "storage"
+  ],
+  "host_permissions": [
+    "https://nepalidate.quiktoolbox.com/*",
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*",
+    "https://api.bigdatacloud.net/*",
+    "https://ipapi.co/*",
+    "https://random-word-api.herokuapp.com/*",
+    "https://api.dictionaryapi.dev/*",
+    "https://dummyjson.com/*"
   ],
   "chrome_url_overrides": {
     "newtab": "newtab.html"

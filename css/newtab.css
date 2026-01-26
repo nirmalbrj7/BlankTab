@@ -471,23 +471,66 @@ body {
 /* Nepali Widget */
 .nepali-date-display {
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    height: 100%;
+}
+
+.nepali-date-display.loading {
+    opacity: 0.5;
+    animation: pulse 1.5s infinite;
 }
 
 .nepali-day {
-    font-size: 4rem;
+    font-size: 3.5rem;
     font-weight: bold;
     line-height: 1;
     color: #ff3b30;
 }
 
 .nepali-month-year {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-family: var(--font-fancy);
-    margin: 0.5rem 0;
+    font-weight: 600;
 }
 
 .nepali-weekday {
-    opacity: 0.6;
+    opacity: 0.8;
+    font-size: 1rem;
+}
+
+.nepali-tithi {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-top: 0.2rem;
+    font-style: italic;
+    color: var(--accent-color);
+}
+
+.nepali-event {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #ffcc00;
+    /* Gold for events */
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 0.4;
+    }
 }
 
 /* Shortcuts (Bottom Footer) */
