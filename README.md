@@ -62,4 +62,4 @@ BlankTab is open-source and free to use. If you enjoy it, please consider starri
 - **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)**: Ensuring a welcoming environment for everyone.
 
 ---
-Made with ✨ by [nirmalbrj7](https://github.com/nirmalbrj7)
+Made by [nirmalbrj7](https://github.com/nirmalbrj7)
