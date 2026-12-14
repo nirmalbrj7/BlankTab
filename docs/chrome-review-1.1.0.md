@@ -8,7 +8,7 @@ BlankTab replaces the browser’s new-tab page with a customizable dashboard. It
 
 ## Storage permission
 
-The `storage` permission lets BlankTab remember installed widgets, layout, themes, notes, tasks, bookmarks and links, time zones, countdowns, and the chosen weather location across new tabs and browser restarts. It uses browser-managed `chrome.storage.sync`, so supported data can sync across devices through the user’s browser settings. BlankTab does not send notes, tasks, bookmarks or countdowns to the listed widget APIs.
+The `storage` permission lets BlankTab remember installed widgets, layout, themes, notes, tasks, bookmarks and links, time zones, countdowns, the Water Tracker count, and the chosen weather location across new tabs and browser restarts. It uses browser-managed `chrome.storage.sync`, so supported data can sync across devices through the user’s browser settings. BlankTab does not send notes, tasks, bookmarks or countdowns to the listed widget APIs.
 
 ## Host permissions justification
 
@@ -30,6 +30,7 @@ These are eight named HTTPS origins, not permission to read all sites. Network s
 ## Reviewer notes
 
 - Open a new tab to see the calendar and dictionary. The Weather and Quotes widgets can be added from the widget marketplace. In Weather, test a manual city search and “My Loc”; the latter has a fallback if browser geolocation is denied.
+- Disclose Health information conservatively for the manually entered Water Tracker hydration count, kept in browser-managed extension sync and not sent to widget APIs. Bookmarks are manually entered shortcuts, not recorded browsing history.
 - The weather flow handles location. Do not claim “no location data” or “everything stays on-device” for this build. The Privacy practices answers and privacy policy should reflect browser-managed sync and the data sent to providers. Review the categories against the actual user-entered dashboard data; do not treat the absence of developer telemetry as proof that no data is handled.
 - If review flags unnecessary access, the best next build change is to remove IP geolocation and reverse geocoding and fall back to manual city entry. That can remove two hosts without dropping weather. Only describe those permissions as removed after uploading a package that actually removes them.
 - For a public privacy URL use [the existing GitHub Pages policy](https://nirmalbrj7.github.io/blanktab-extension/) or the portfolio policy once its deployment is verified.
