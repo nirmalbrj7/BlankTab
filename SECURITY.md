@@ -13,3 +13,5 @@ render the bookmark labels without making icon requests.
 
 To report a security issue, use a private GitHub advisory if enabled or email
 **contact@nirmalad.com.np**. Please do not include account tokens or mail content.
+
+See the [public privacy policy](https://nirmalbrj7.github.io/blanktab-extension/) and the [host-by-host Chrome review notes](docs/chrome-review-1.1.0.md).

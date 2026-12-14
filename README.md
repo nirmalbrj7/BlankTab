@@ -63,6 +63,10 @@ BlankTab is open-source and free to use. If you enjoy it, please consider starri
 
 ---
 
+## Privacy and permissions
+
+Read the [public privacy policy](https://nirmalbrj7.github.io/blanktab-extension/) and the [Chrome review notes for v1.1.0](docs/chrome-review-1.1.0.md).
+
 ## ⚖️ Community & Legal
 - **[LICENSE](LICENSE)**: Licensed under the Apache License 2.0.
 - **[CONTRIBUTING.md](CONTRIBUTING.md)**: We welcome your pull requests and bug reports!
