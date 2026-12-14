@@ -1,21 +1,15 @@
-# Security Policy
+# Privacy and security
 
-## Supported Versions
+BlankTab has no built-in analytics. Saved preferences, tasks, notes, bookmarks,
+time zones and countdowns use browser-managed sync storage. Your browser may
+sync that data across signed-in devices. The inbox widget only opens links to
+email providers; it never requests mailbox access or stores sign-in tokens.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Existing data widgets make requests to the calendar, weather, geocoding,
+dictionary, and quote providers listed in the manifest. Weather can use browser
+location (when granted), or its IP-based fallback when location is unavailable.
+The extension previously requested third-party bookmark icons; new versions
+render the bookmark labels without making icon requests.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.0.x   | :white_check_mark: |
-| < 1.0   | :x:                |
-
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
-
-To report a vulnerability, please email **contact@nirmalad.com.np** (or your preferred contact email). Or open a private advisory on GitHub if enabled.
+To report a security issue, use a private GitHub advisory if enabled or email
+**contact@nirmalad.com.np**. Please do not include account tokens or mail content.

@@ -1,5 +1,17 @@
 import { AppStorage } from '../utils/storage.js';
 
+function parseBookmarkUrl(value) {
+    const trimmed = typeof value === 'string' ? value.trim() : '';
+    if (!trimmed) return null;
+    try {
+        const url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(trimmed) ? trimmed : `https://${trimmed}`);
+        if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return null;
+        return url;
+    } catch {
+        return null;
+    }
+}
+
 export const BookmarksWidget = {
     id: 'bookmarks',
     name: 'Shortcuts',
@@ -36,15 +48,23 @@ export const BookmarksWidget = {
             links.forEach((link, i) => {
                 const item = document.createElement('div');
                 item.className = 'bm-item glass';
-                item.innerHTML = `
-                    <a href="${link.url}" target="_blank" class="bm-link">
-                        <img src="https://www.google.com/s2/favicons?domain=${link.url}&sz=32" onerror="this.src='icon.png'">
-                        <span>${link.name}</span>
-                    </a>
-                    <button class="bm-del" title="Delete">×</button>
-                `;
-                item.querySelector('.bm-del').onclick = async (e) => {
-                    e.stopPropagation(); // prevent click on link
+                const url = parseBookmarkUrl(link?.url);
+                const destination = document.createElement(url ? 'a' : 'span');
+                destination.className = 'bm-link';
+                if (url) {
+                    destination.href = url.href;
+                    destination.target = '_blank';
+                    destination.rel = 'noopener noreferrer';
+                }
+                destination.textContent = link?.name || url?.hostname || 'Invalid link';
+
+                const remove = document.createElement('button');
+                remove.className = 'bm-del';
+                remove.type = 'button';
+                remove.title = 'Delete bookmark';
+                remove.textContent = '×';
+                item.append(destination, remove);
+                remove.onclick = async () => {
                     links.splice(i, 1);
                     await AppStorage.set('bookmarks', links);
                     render();
@@ -56,9 +76,13 @@ export const BookmarksWidget = {
         addBtn.onclick = async () => {
             const url = prompt('Enter URL:');
             if (url) {
-                const name = prompt('Enter Name:') || 'Link';
-                const finalUrl = url.startsWith('http') ? url : `https://${url}`;
-                links.push({ name, url: finalUrl });
+                const destination = parseBookmarkUrl(url);
+                if (!destination) {
+                    alert('Enter a valid http:// or https:// link.');
+                    return;
+                }
+                const name = prompt('Enter Name:')?.trim() || destination.hostname;
+                links.push({ name, url: destination.href });
                 await AppStorage.set('bookmarks', links);
                 render();
             }

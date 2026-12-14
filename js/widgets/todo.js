@@ -36,7 +36,8 @@ export const TodoWidget = {
             todos.forEach((t, i) => {
                 const li = document.createElement('li');
                 li.className = `todo-item ${t.completed ? 'completed' : ''}`;
-                li.innerHTML = `<input type="checkbox" ${t.completed ? 'checked' : ''}><span>${t.text}</span><button class="del-task">×</button>`;
+                li.innerHTML = `<input type="checkbox" ${t.completed ? 'checked' : ''}><span></span><button class="del-task">×</button>`;
+                li.querySelector('span').textContent = t.text;
                 li.querySelector('input').onclick = async () => {
                     todos[i].completed = !todos[i].completed;
                     await AppStorage.set('todos', todos);

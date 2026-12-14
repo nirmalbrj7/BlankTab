@@ -13,6 +13,9 @@ import { CalculatorWidget } from './widgets/calculator.js';
 import { DictionaryWidget } from './widgets/dictionary.js';
 import { NepaliCalendarWidget } from './widgets/calendar.js';
 import { BookmarksWidget } from './widgets/bookmarks.js';
+import { WorldClockWidget } from './widgets/world-clock.js';
+import { CountdownWidget } from './widgets/countdown.js';
+import { InboxLinksWidget } from './widgets/inbox-links.js';
 
 // --- Registry ---
 const WIDGET_REGISTRY = {
@@ -26,11 +29,15 @@ const WIDGET_REGISTRY = {
     [CalculatorWidget.id]: CalculatorWidget,
     [DictionaryWidget.id]: DictionaryWidget,
     [NepaliCalendarWidget.id]: NepaliCalendarWidget,
-    [BookmarksWidget.id]: BookmarksWidget
+    [BookmarksWidget.id]: BookmarksWidget,
+    [WorldClockWidget.id]: WorldClockWidget,
+    [CountdownWidget.id]: CountdownWidget,
+    [InboxLinksWidget.id]: InboxLinksWidget
 };
 
 // --- State ---
 let installedWidgets = []; // Array of IDs
+const widgetCleanup = new Map();
 let widgetSizes = {}; // Map ID -> 'wide' | 'full' | undefined (normal)
 
 // --- DnD State ---
@@ -49,11 +56,11 @@ async function loadState() {
 
     // Theme
     const settings = await AppStorage.get('settings');
-    if (settings && settings.theme) {
-        document.body.setAttribute('data-theme', settings.theme);
-        const sel = document.getElementById('theme-select');
-        if (sel) sel.value = settings.theme;
-    }
+    const sel = document.getElementById('theme-select');
+    const theme = Array.from(sel.options).some(option => option.value === settings?.theme)
+        ? settings.theme : 'dark';
+    document.body.dataset.theme = theme;
+    sel.value = theme;
 }
 
 async function saveState() {
@@ -65,7 +72,9 @@ async function saveState() {
 
 async function renderDashboard() {
     const container = document.getElementById('widget-container');
-    container.innerHTML = '';
+    for (const cleanup of widgetCleanup.values()) cleanup();
+    widgetCleanup.clear();
+    container.replaceChildren();
 
     for (const id of installedWidgets) {
         if (id === 'clock') continue; // Skip header elements if they got in list
@@ -126,7 +135,11 @@ async function renderDashboard() {
             container.appendChild(el);
 
             // Init Logic (Delay for DOM)
-            setTimeout(() => { if (widget.init) widget.init(); }, 0);
+            setTimeout(() => {
+                if (!el.isConnected) return;
+                const cleanup = widget.init?.(el);
+                if (typeof cleanup === 'function') widgetCleanup.set(el, cleanup);
+            }, 0);
         }
     }
 }
@@ -234,7 +247,12 @@ function updateClock() {
 // --- Initialization ---
 
 document.addEventListener('DOMContentLoaded', async () => {
-    await loadState();
+    try {
+        await loadState();
+    } catch (error) {
+        console.warn('Could not load dashboard preferences.', error);
+        if (!installedWidgets?.length) installedWidgets = ['nepali-calendar', 'dictionary', 'bookmarks', 'todo'];
+    }
 
     // Initial Render
     updateClock();
@@ -260,8 +278,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     document.getElementById('save-settings').onclick = async () => {
         const theme = document.getElementById('theme-select').value;
-        document.body.setAttribute('data-theme', theme);
-        await AppStorage.set('settings', { theme });
-        document.querySelectorAll('.modal').forEach(m => m.classList.add('hidden'));
+        const status = document.getElementById('settings-status');
+        try {
+            const settings = await AppStorage.get('settings');
+            await AppStorage.set('settings', { ...settings, theme });
+            document.body.dataset.theme = theme;
+            status.textContent = '';
+            document.querySelectorAll('.modal').forEach(m => m.classList.add('hidden'));
+        } catch {
+            status.textContent = 'Could not save settings. Please try again.';
+        }
     };
 });

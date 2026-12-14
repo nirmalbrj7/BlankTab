@@ -5,11 +5,13 @@
     --glass-bg: rgba(22, 27, 34, 0.7);
     --glass-border: rgba(255, 255, 255, 0.1);
     --hover-bg: rgba(255, 255, 255, 0.05);
-    --font-main: 'Inter', sans-serif;
-    --font-fancy: 'Outfit', sans-serif;
+    color-scheme: dark;
+    --font-main: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-fancy: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 [data-theme="light"] {
+    color-scheme: light;
     --bg-color: #f6f8fa;
     --text-color: #1f2328;
     --accent-color: #0969da;
@@ -70,6 +72,7 @@ body {
 
 /* Mac Glass Theme */
 [data-theme="mac-glass"] {
+    color-scheme: light;
     --bg-color: #e8e8e8;
     --text-color: #333;
     --accent-color: #007aff;
@@ -1055,4 +1058,134 @@ body {
 
 [data-theme="light"] .background-overlay {
     background: radial-gradient(circle at top right, rgba(9, 105, 218, 0.1), transparent), radial-gradient(circle at bottom left, rgba(9, 105, 218, 0.05), transparent);
+}
+
+/* Themes and controls for the offline dashboard widgets. */
+@media (prefers-color-scheme: light) {
+    body[data-theme="system"] {
+        color-scheme: light;
+        --bg-color: #f6f8fa;
+        --text-color: #1f2328;
+        --accent-color: #0969da;
+        --glass-bg: rgba(255, 255, 255, 0.85);
+        --glass-border: rgba(0, 0, 0, 0.14);
+        --hover-bg: rgba(0, 0, 0, 0.06);
+    }
+}
+
+body[data-theme="dawn"] {
+    color-scheme: light;
+    --bg-color: #f8f3ff;
+    --text-color: #292039;
+    --accent-color: #6536a0;
+    --glass-bg: rgba(255, 252, 255, 0.88);
+    --glass-border: rgba(76, 36, 126, 0.18);
+    --hover-bg: rgba(111, 69, 159, 0.1);
+}
+
+body[data-theme="dawn"] .background-overlay {
+    background: radial-gradient(at top right, #e8d7ff, transparent 65%),
+        radial-gradient(at bottom left, #f8dfec, transparent 60%);
+}
+
+body[data-theme="ocean"] {
+    --bg-color: #092029;
+    --text-color: #e5fbfa;
+    --accent-color: #72e7d4;
+    --glass-bg: rgba(13, 44, 54, 0.88);
+    --glass-border: rgba(114, 231, 212, 0.22);
+    --hover-bg: rgba(114, 231, 212, 0.12);
+}
+
+body[data-theme="ocean"] .background-overlay {
+    background: radial-gradient(at top left, #155662, transparent 60%),
+        radial-gradient(at bottom right, #0c394d, transparent 60%);
+}
+
+.dashboard-list {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+}
+
+.world-clock-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--glass-border);
+    overflow-wrap: anywhere;
+}
+
+.world-clock-time {
+    display: block;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+}
+
+.dashboard-form {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.dashboard-form-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.dashboard-form input {
+    flex: 1 1 9rem;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--text-color);
+    background: var(--hover-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 0.45rem;
+    font: inherit;
+}
+
+.dashboard-action,
+.inbox-link-list a {
+    padding: 0.45rem 0.65rem;
+    color: var(--text-color);
+    background: var(--hover-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.dashboard-action {
+    cursor: pointer;
+}
+
+.inbox-link-list a {
+    display: block;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.dashboard-action:hover, .inbox-link-list a:hover {
+    border-color: var(--accent-color);
+}
+
+.dashboard-action:focus-visible, .dashboard-form input:focus-visible, .inbox-link-list a:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.dashboard-status {
+    font-size: 0.89rem;
+}
+
+.dashboard-status:empty {
+    display: none;
+}
+
+.countdown-result {
+    font-size: 1.4rem;
+    font-weight: 700;
 }

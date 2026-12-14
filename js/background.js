@@ -1,30 +1,17 @@
-/**
- * Background Service Worker
- * Handles cross-origin fetches to bypass CORS.
- */
-
+// Serve only the calendar request used by the new-tab page.
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-    if (request.type === 'FETCH_NEPALI_DATE') {
-        fetch('https://nepalidate.quiktoolbox.com/today')
-            .then(response => {
-                if (!response.ok) throw new Error('Network response was not ok');
-                return response.json();
-            })
-            .then(data => sendResponse({ success: true, data }))
-            .catch(error => sendResponse({ success: false, error: error.message }));
+    if (sender.id !== chrome.runtime.id || request?.type !== 'FETCH_NEPALI_DATE') return;
 
-        return true; // Keep the message channel open for async response
-    }
+    fetch('https://nepalidate.quiktoolbox.com/today', {
+        credentials: 'omit',
+        redirect: 'error'
+    })
+        .then(response => {
+            if (!response.ok) throw new Error(`Calendar API returned HTTP ${response.status}`);
+            return response.json();
+        })
+        .then(data => sendResponse({ success: true, data }))
+        .catch(error => sendResponse({ success: false, error: error.message }));
 
-    if (request.type === 'FETCH_EXTERNAL') {
-        fetch(request.url)
-            .then(response => {
-                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                return response.json();
-            })
-            .then(data => sendResponse({ success: true, data }))
-            .catch(error => sendResponse({ success: false, error: error.message }));
-
-        return true;
-    }
+    return true;
 });

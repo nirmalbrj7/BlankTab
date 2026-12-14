@@ -6,11 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>New Tab</title>
     <link rel="stylesheet" href="css/newtab.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;700&display=swap"
-        rel="stylesheet">
 </head>
 
 <body>
@@ -76,8 +71,9 @@
                 <button class="close-modal">&times;</button>
             </div>
             <div class="setting-item">
-                <label>Theme</label>
+                <label for="theme-select">Theme</label>
                 <select id="theme-select">
+                    <option value="system">Match system</option>
                     <option value="dark">Midnight (Default)</option>
                     <option value="light">Arctic (Light)</option>
                     <option value="mac-glass">Mac Glass (Premium)</option>
@@ -85,10 +81,13 @@
                     <option value="forest">Forest (Calm)</option>
                     <option value="cyberpunk">Cyberpunk (Neon)</option>
                     <option value="midnight">Deep Space (Blue)</option>
+                    <option value="dawn">Dawn (Lavender)</option>
+                    <option value="ocean">Ocean (Teal)</option>
                 </select>
             </div>
             <div class="setting-divider"></div>
             <p class="settings-hint">Tip: Use the marketplace to add or remove widgets from your dashboard.</p>
+            <p id="settings-status" class="dashboard-status" role="status"></p>
             <button id="save-settings" class="primary-btn">Apply Changes</button>
         </div>
     </div>
